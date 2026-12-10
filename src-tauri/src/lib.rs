@@ -12,6 +12,7 @@ pub fn run() {
     }
     builder
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_prevent_default::init())
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

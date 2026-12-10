@@ -1,8 +1,13 @@
 {
   "name": "neoplayer",
   "version": "2.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NeoPlayer-app/ModulePlayer.git"
+  },
+  "homepage": "https://github.com/NeoPlayer-app/ModulePlayer#readme",
   "devDependencies": {
-    "@tauri-apps/cli": "^2"
+    "@tauri-apps/cli": "^2.13.0"
   },
   "private": true,
   "scripts": {
