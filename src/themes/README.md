@@ -1,34 +1,35 @@
-# Criar temas do NeoPlayer
+# Creating NeoPlayer Themes
 
-Temas personalizados são arquivos JSON importados pelo painel **Settings** em
-**Install theme**. Depois de importado, o tema fica salvo neste perfil do
-aplicativo; use **Share theme** para exportá-lo e compartilhar o JSON.
+Custom themes are JSON files imported from **Install theme** in the **Settings**
+panel. Once imported, a theme is saved to this app profile. Use **Share theme**
+to export and share its JSON file.
 
-## Formato
+## Format
 
-O arquivo deve ter um nome e um objeto `colors` com todas as cores obrigatórias:
+The file must include a name and a `colors` object containing all required
+colors:
 
-| Chave | Uso |
+| Key | Purpose |
 | --- | --- |
-| `bg` | Fundo principal |
-| `bg2` | Fundo secundário e do visualizer |
-| `panel` | Painéis e cards |
-| `surface` | Superfícies elevadas |
-| `border` | Bordas e trilhas da seekbar |
-| `cyan`, `blue`, `purple` | Destaques e controles |
-| `red`, `green` | Estados e indicadores |
-| `text`, `muted`, `subtle` | Níveis de texto |
-| `warning` | Avisos; opcional |
+| `bg` | Main background |
+| `bg2` | Secondary background and visualizer background |
+| `panel` | Panels and cards |
+| `surface` | Elevated surfaces |
+| `border` | Borders and seekbar tracks |
+| `cyan`, `blue`, `purple` | Highlights and controls |
+| `red`, `green` | States and indicators |
+| `text`, `muted`, `subtle` | Text levels |
+| `warning` | Warnings; optional |
 
-Use valores hexadecimais CSS (`#RGB`, `#RGBA`, `#RRGGBB` ou `#RRGGBBAA`).
-Chaves extras não são aceitas. O esquema de cores claro/escuro dos controles é
-escolhido automaticamente a partir da luminosidade de `bg`.
+Use CSS hexadecimal color values (`#RGB`, `#RGBA`, `#RRGGBB`, or `#RRGGBBAA`).
+Additional keys inside `colors` are not accepted. The light or dark color scheme
+for native controls is selected automatically based on the brightness of `bg`.
 
-Exemplo mínimo:
+Minimal example:
 
 ```json
 {
-  "name": "Meu tema",
+  "name": "My theme",
   "colors": {
     "bg": "#18202b",
     "bg2": "#111923",
@@ -48,6 +49,6 @@ Exemplo mínimo:
 }
 ```
 
-O visualizer reutiliza `bg2`, `cyan`, `purple`, `blue`, `red`, `warning` e
-`text` para adaptar fundo, waveform, goniômetro e espectrograma ao tema.
-[`matrix.json`](./matrix.json) é um tema instalável de exemplo.
+The visualizer uses `bg2`, `cyan`, `purple`, `blue`, `red`, `warning`, and
+`text` to adapt its background, waveform, goniometer, and spectrogram to the
+theme. [`matrix.json`](./matrix.json) is an installable example theme.
