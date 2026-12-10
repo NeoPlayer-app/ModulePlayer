@@ -1,4 +1,4 @@
-# NeoPlayer
+# [NeoPlayer](https://github.com/NeoPlayer-app/ModulePlayer)
 
 Module player built with Tauri. Plays local files and from [TheModArchive](https://themodarchive.org).
 

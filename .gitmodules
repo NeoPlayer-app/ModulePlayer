@@ -1,6 +1,8 @@
 [submodule "src/lib/chiptune"]
 	path = src/lib/chiptune
-	url = https://github.com/DrSnuggles/chiptune/
+	url = https://github.com/NeoPlayer-app/Chiptune4.git
+	branch = v4
 [submodule "src/lib/visualizer"]
 	path = src/lib/visualizer
-	url = https://github.com/DrSnuggles/visualizer/
+	url = https://github.com/NeoPlayer-app/Visualizer.git
+	branch = master
