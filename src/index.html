@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script type="module" src="/main.js" defer></script>
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
   </head>
   <body>
     <input
@@ -15,12 +15,9 @@
       accept=".mptm, .mod, .s3m, .xm, .it, .667, .669, .amf, .ams, .c67, .cba, .dbm, .digi, .dmf, .dsm, .dsym, .dtm, .etx, .far, .fc, .fc13, .fc14, .fmt, .fst, .ftm, .gdm, .gmc, .gtk, .gt2, .ice, .imf, .ims, .j2b, .m15, .mdl, .med, .mms, .mt2, .mtm, .mus, .nst, .okt, .plm, .psm, .pt36, .ptm, .puma, .rtm, .sfx, .sfx2, .smod, .st26, .stk, .stm, .stx, .stp, .symmod, .tcb, .ult, .unic, .wow, .xmf, .mo3, .oxm, .umx, .xpk, .ppm, .mmcmp"
     />
     <div class="titlebar" data-tauri-drag-region>
-      <div class="titlebar-brand">
-        <img src="icons/icon.ico" alt="Icon" />
-        <span>NeoPlayer</span>
-      </div>
+      <div class="titlebar-brand">NeoPlayer</div>
       <div class="controls">
-        <button id="titlebar-minimize" title="minimize">
+        <button id="titlebar-minimize" title="Minimize">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="22"
@@ -30,7 +27,7 @@
             <path fill="currentColor" d="M19 13H5v-2h14z" />
           </svg>
         </button>
-        <button id="titlebar-close" title="close">
+        <button id="titlebar-close" title="Close">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="22"
@@ -46,88 +43,244 @@
       </div>
     </div>
     <main>
-      <div class="module-instruments card">
-        <div class="card-header">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
-          >
-            <path d="M0 0h24v24H0z" fill="none" />
-            <path
-              fill="currentColor"
-              d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM6 7h12v2H6zm0 4h12v2H6zm0 4h12v2H6z"
-            />
-          </svg>
-          <p>Instruments</p>
+      <section id="emptyState" class="empty-state" aria-labelledby="welcomeTitle">
+        <div class="welcome-content">
+          <img src="icons/128x128.png" alt="Icon">
+          <p class="welcome-eyebrow">NeoPlayer <span>v2.0</span></p>
+          <div class="welcome-actions">
+            <button id="emptyOpenFile" class="welcome-primary" type="button">Open a module</button>
+            <button id="emptyUrlToggle" class="welcome-secondary" type="button">Load from URL</button>
+            <button id="emptySettings" class="welcome-secondary" type="button">Settings</button>
+          </div>
+          <p id="emptyStateMessage" class="welcome-message" role="status"></p>
         </div>
-        <div id="modInst">None</div>
+      </section>
+      <div class="module-instruments card">
+        <div class="tab-strip" role="tablist" aria-label="Module data">
+          <button
+            id="samplesTab"
+            class="tab-button active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="modSamplesPanel"
+            data-instrument-tab="samples"
+          >
+            Samples
+          </button>
+          <button
+            id="instrumentsTab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="modInstPanel"
+            data-instrument-tab="instruments"
+          >
+            Instruments
+          </button>
+          <button
+            id="channelsTab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="modChannelsPanel"
+            data-instrument-tab="channels"
+          >
+            Channels
+          </button>
+          <button
+            id="patternsTab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="modPatternsPanel"
+            data-instrument-tab="patterns"
+          >
+            Pattern
+          </button>
+        </div>
+        <div
+          id="modInstPanel"
+          class="instrument-list-panel"
+          role="tabpanel"
+          aria-labelledby="instrumentsTab"
+          data-instrument-panel="instruments"
+          hidden
+        >
+          <div id="modInst">None</div>
+        </div>
+        <div
+          id="modSamplesPanel"
+          class="instrument-list-panel"
+          role="tabpanel"
+          aria-labelledby="samplesTab"
+          data-instrument-panel="samples"
+        >
+          <div id="modSampleList">None</div>
+        </div>
+        <div
+          id="modChannelsPanel"
+          class="instrument-list-panel"
+          role="tabpanel"
+          aria-labelledby="channelsTab"
+          data-instrument-panel="channels"
+          hidden
+        >
+          <div id="modChannelList" class="channel-list"></div>
+        </div>
+        <div
+          id="modPatternsPanel"
+          class="instrument-list-panel pattern-inspector"
+          role="tabpanel"
+          aria-labelledby="patternsTab"
+          data-instrument-panel="patterns"
+          hidden
+        >
+          <div class="pattern-toolbar main-info">
+            <div><p class="section-name">Pattern</p><select id="patternSelect" disabled><option value="0">—</option></select></div>
+            <div><p class="section-name">Row</p><select id="patternRowSelect" disabled><option value="0">—</option></select></div>
+            <div><p class="section-name">Position</p><p id="currentPatternInfo" class="section-desc">Load a module to inspect patterns.</p></div>
+            <div><p class="section-name">Playback</p>
+            <button
+              id="patternFollow"
+              class="pattern-follow active"
+              type="button"
+              aria-pressed="true"
+            >
+              Follow
+            </button>
+            </div>
+          </div>
+          <div id="currentPatternRow" class="pattern-grid"></div>
+        </div>
       </div>
       <div class="module-info card">
-        <div class="card-header">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="1em"
-            height="1em"
-            viewBox="0 0 24 24"
+        <div class="tab-strip" role="tablist" aria-label="Module information">
+          <button
+            id="detailsTab"
+            class="tab-button active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="moduleInfoPanel"
+            data-module-tab="details"
           >
-            <path d="M0 0h24v24H0z" fill="none" />
-            <g fill="currentColor">
-              <path
-                d="M6 4H4v16h2zm10-2H6v2h10zm4 4h-2v14h2zm-2 14H6v2h12zM16 4h2v2h-2zm-4 0h2v6h-2z"
-              />
-              <path d="M12 8h6v2h-6zm-4 8h8v2H8zm0-4h8v2H8zm0-4h2v2H8z" />
-            </g>
-          </svg>
-          <p>Module info</p>
+            Details
+          </button>
+          <button
+            id="playbackTab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="playbackPanel"
+            data-module-tab="playback"
+          >
+            Playback
+          </button>
+          <button
+            id="subsongsTab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="subsongsPanel"
+            data-module-tab="subsongs"
+            hidden
+          >
+            Subsongs
+          </button>
         </div>
         <div class="card-details">
-          <div class="row">
-            <div class="main-info">
-              <div>
-                <p class="section-name">Module Name:</p>
-                <p class="section-desc" id="modTitle">Unknown</p>
+          <div
+            id="moduleInfoPanel"
+            class="module-info-panel"
+            role="tabpanel"
+            aria-labelledby="detailsTab"
+            data-module-panel="details"
+          >
+            <div class="row">
+              <div class="main-info">
+                <div>
+                  <p class="section-name">Module Name:</p>
+                  <p class="section-desc" id="modTitle">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">File Name:</p>
+                  <p class="section-desc" id="fileName">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">File Size:</p>
+                  <p class="section-desc" id="fileSize">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">Composer:</p>
+                  <p class="section-desc" id="modArtist">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">Format:</p>
+                  <p class="section-desc" id="fileFormat">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">Tracker:</p>
+                  <p class="section-desc" id="modTracker">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">Channels:</p>
+                  <p class="section-desc" id="modChannels">Unknown</p>
+                </div>
+                <div>
+                  <p class="section-name">Patterns:</p>
+                  <p class="section-desc" id="modPatterns">Unknown</p>
+                </div>
               </div>
-              <div>
-                <p class="section-name">File Name:</p>
-                <p class="section-desc" id="fileName">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">File Size:</p>
-                <p class="section-desc" id="fileSize">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">Composer:</p>
-                <p class="section-desc" id="modArtist">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">Format:</p>
-                <p class="section-desc" id="fileFormat">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">Tracker:</p>
-                <p class="section-desc" id="modTracker">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">Channels:</p>
-                <p class="section-desc" id="modChannels">Unknown</p>
-              </div>
-              <div>
-                <p class="section-name">Patterns:</p>
-                <p class="section-desc" id="modPatterns">Unknown</p>
+              <div class="misc-info">
+                <div>
+                  <p class="section-name">Instruments</p>
+                  <p class="section-desc" id="modInstruments">Unknown</p>
+                </div>
+                <div class="card-separator horizontal"></div>
+                <div>
+                  <p class="section-name">Samples</p>
+                  <p class="section-desc" id="modSamples">Unknown</p>
+                </div>
               </div>
             </div>
-            <div class="misc-info">
-              <div>
-                <p class="section-name">Instruments</p>
-                <p class="section-desc" id="modInstruments">Unknown</p>
-              </div>
-              <div class="card-separator horizontal"></div>
-              <div>
-                <p class="section-name">Samples</p>
-                <p class="section-desc" id="modSamples">Unknown</p>
-              </div>
+          </div>
+          <div
+            id="subsongsPanel"
+            class="subsongs-panel"
+            role="tabpanel"
+            aria-labelledby="subsongsTab"
+            data-module-panel="subsongs"
+            hidden
+          >
+            <div
+              id="subsongList"
+              class="subsong-list"
+              role="listbox"
+              aria-label="Available subsongs"
+            ></div>
+          </div>
+          <div
+            id="playbackPanel"
+            class="playback-panel"
+            role="tabpanel"
+            aria-labelledby="playbackTab"
+            data-module-panel="playback"
+            hidden
+          >
+            <div class="main-info playback-info">
+              <div><p class="section-name">Player</p><p id="playState" class="section-desc">Stopped</p></div>
+              <div><p class="section-name">Order</p><p id="playOrder" class="section-desc">—</p></div>
+              <div><p class="section-name">Pattern / Row</p><p id="playPatternRow" class="section-desc">—</p></div>
+              <div><p class="section-name">Speed</p><p id="playSpeed" class="section-desc">—</p></div>
+              <div><p class="section-name">Tempo</p><p id="playTempo" class="section-desc">—</p></div>
+              <div><p class="section-name">Active channels</p><p id="playChannels" class="section-desc">—</p></div>
+              <div><p class="section-name">Estimated BPM</p><p id="playEstimatedTempo" class="section-desc">—</p></div>
             </div>
           </div>
         </div>
@@ -157,24 +310,37 @@
               <div id="fsInfo"></div>
             </div>
             <div class="osd-box-right">
-              <div id="fsTip">
-                Press F11 or click anywhere to exit fullscreen
-              </div>
+              <button
+                id="fsExitButton"
+                type="button"
+                aria-label="Exit fullscreen"
+                title="Exit fullscreen"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M5 16h3v3h2v-5H5zm3-8H5v2h5V5H8zm6 11h2v-3h3v-2h-5zm2-11V5h-2v5h5V8z"
+                  />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
       </div>
       <div class="toolbar card">
         <div class="transport">
-          <button id="playBtn" title="Play/Pause">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="1em"
-              height="1em"
-              viewBox="0 0 24 24"
-            >
-              <path d="M0 0h24v24H0z" fill="none" />
+          <button id="playBtn" type="button" title="Play" aria-label="Play">
+            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M8 5.14v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z" />
             </svg>
           </button>
           <button id="stopBtn" title="Stop">
@@ -239,7 +405,7 @@
             </svg>
           </button>
         </div>
-        <div class="card-separator vertical"></div>
+        <p id="modarchiveNotice" class="modarchive-notice" role="note" hidden></p>
         <div class="time">
           <div class="left">
             <p id="modElapsed">00:00</p>
@@ -251,6 +417,7 @@
             <p>Total</p>
           </div>
         </div>
+        <input id="playbackSeek" class="playback-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Playback position" disabled />
       </div>
     </main>
     <div id="settingsOverlay" class="settings-overlay hidden">
@@ -282,6 +449,27 @@
           <p>Settings</p>
         </div>
         <div class="settings-group">
+          <div class="settings-section-title">Appearance</div>
+          <div class="setting">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect">
+              <option value="mocha">Catppuccin Mocha · Dark</option>
+              <option value="latte">Catppuccin Latte · Light</option>
+              <option value="matrix">Matrix</option>
+              <option value="dracula">Dracula</option>
+              <option value="nord">Nord</option>
+              <option value="solarized-light">Solarized Light</option>
+              <option value="rose-pine">Rose Pine</option>
+            </select>
+          </div>
+          <div class="theme-actions">
+            <button id="installThemeBtn" type="button">Install theme</button>
+            <button id="exportThemeBtn" type="button">Share theme</button>
+            <input id="themeImportInput" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p class="theme-help">Install a theme JSON file or share your selected theme.</p>
+          <p id="themeMessage" class="theme-message" role="status"></p>
+          <div class="settings-section-title">Playback</div>
           <div class="setting">
             <label for="cfgStereo">Stereo Separation</label>
             <input
@@ -338,10 +526,22 @@
             </select>
           </div>
         </div>
-        <div class="settings-actions">
-          <button id="closeSettings">Close</button>
-        </div>
       </div>
+    </div>
+    <div id="urlOverlay" class="settings-overlay hidden">
+      <form id="emptyUrlForm" class="settings-panel card url-panel">
+        <div class="card-header"><p>Load from URL</p></div>
+        <div class="setting">
+          <label for="emptyModuleUrl">Module URL or Mod Archive ID</label>
+          <input id="emptyModuleUrl" type="text" inputmode="url" autocomplete="url" placeholder="https://… or 192102" required />
+          <span class="url-help">Mod Archive ID support may stop working at any time.</span>
+          <p id="urlModalMessage" class="url-message" role="status"></p>
+        </div>
+        <div class="settings-actions url-actions">
+          <button id="cancelUrlLoad" type="button">Cancel</button>
+          <button type="submit">Load</button>
+        </div>
+      </form>
     </div>
   </body>
 </html>

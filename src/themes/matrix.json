@@ -1,0 +1,19 @@
+{
+  "name": "Matrix",
+  "colors": {
+    "bg": "#050b08",
+    "bg2": "#07110b",
+    "panel": "#0b1b10",
+    "surface": "#12351d",
+    "border": "#1c5730",
+    "cyan": "#00ff66",
+    "blue": "#70ff9a",
+    "purple": "#27d957",
+    "red": "#ff5f6d",
+    "green": "#00ff66",
+    "text": "#c8ffd7",
+    "muted": "#66b77e",
+    "subtle": "#39724b",
+    "warning": "#9dffb0"
+  }
+}
