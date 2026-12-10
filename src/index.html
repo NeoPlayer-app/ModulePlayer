@@ -15,7 +15,9 @@
       accept=".mptm, .mod, .s3m, .xm, .it, .667, .669, .amf, .ams, .c67, .cba, .dbm, .digi, .dmf, .dsm, .dsym, .dtm, .etx, .far, .fc, .fc13, .fc14, .fmt, .fst, .ftm, .gdm, .gmc, .gtk, .gt2, .ice, .imf, .ims, .j2b, .m15, .mdl, .med, .mms, .mt2, .mtm, .mus, .nst, .okt, .plm, .psm, .pt36, .ptm, .puma, .rtm, .sfx, .sfx2, .smod, .st26, .stk, .stm, .stx, .stp, .symmod, .tcb, .ult, .unic, .wow, .xmf, .mo3, .oxm, .umx, .xpk, .ppm, .mmcmp"
     />
     <div class="titlebar" data-tauri-drag-region>
-      <div class="titlebar-brand">NeoPlayer</div>
+      <div class="titlebar-brand" data-tauri-drag-region>
+        NeoPlayer <span id="titlebarVersion" class="titlebar-version"></span>
+      </div>
       <div class="controls">
         <button id="titlebar-minimize" title="Minimize">
           <svg
@@ -46,7 +48,7 @@
       <section id="emptyState" class="empty-state" aria-labelledby="welcomeTitle">
         <div class="welcome-content">
           <img src="icons/128x128.png" alt="Icon">
-          <p class="welcome-eyebrow">NeoPlayer <span>v2.0</span></p>
+          <p class="welcome-eyebrow">NeoPlayer <span id="welcomeVersion"></span></p>
           <div class="welcome-actions">
             <button id="emptyOpenFile" class="welcome-primary" type="button">Open a module</button>
             <button id="emptyUrlToggle" class="welcome-secondary" type="button">Load from URL</button>
@@ -335,7 +337,7 @@
       </div>
       <div class="toolbar card">
         <div class="transport">
-          <button id="playBtn" type="button" title="Play" aria-label="Play">
+          <button id="playBtn" type="button" title="Play" aria-label="Play" aria-pressed="false">
             <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M8 5.14v14l11-7z" />
             </svg>
@@ -422,7 +424,7 @@
     </main>
     <div id="settingsOverlay" class="settings-overlay hidden">
       <div class="settings-panel card">
-        <div class="card-header">
+        <div class="card-header settings-header">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="1em"
@@ -447,6 +449,7 @@
             </g>
           </svg>
           <p>Settings</p>
+          <button id="aboutBtn" type="button">About</button>
         </div>
         <div class="settings-group">
           <div class="settings-section-title">Appearance</div>
@@ -542,6 +545,50 @@
           <button type="submit">Load</button>
         </div>
       </form>
+    </div>
+    <div
+      id="aboutOverlay"
+      class="settings-overlay about-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="aboutTitle"
+    >
+      <section class="settings-panel about-panel card">
+        <div class="card-header about-header">
+          <div class="about-heading">
+            <p id="aboutTitle">About NeoPlayer</p>
+            <p id="aboutVersion" class="about-version"></p>
+          </div>
+          <button id="closeAboutBtn" class="about-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="about-content">
+          <p class="about-copyright">
+            © 2024–2027 Lucas Gabriel
+            (<a href="https://github.com/lucmsilva" data-external>lucmsilva</a>)
+          </p>
+          <h2 class="about-section-title">External tools and assets</h2>
+          <ul class="about-tools">
+            <li>
+              <a href="https://github.com/NeoPlayer-app/Chiptune4" data-external>Chiptune4</a>
+              is a fork of
+              <a href="https://github.com/DrSnuggles/chiptune" data-external>DrSnuggles/chiptune</a>
+              and provides module playback through libopenmpt. Chiptune4 is MIT-licensed;
+              its compiled libopenmpt components are BSD-licensed.
+            </li>
+            <li>
+              <a href="https://github.com/NeoPlayer-app/Visualizer" data-external>Visualizer</a>
+              is a fork of
+              <a href="https://github.com/DrSnuggles/visualizer" data-external>DrSnuggles/visualizer</a>
+              and provides the audio visualizer. It is MIT-licensed.
+            </li>
+            <li>
+              BitCount Grid Double and Epilogue fonts are licensed under the SIL Open Font
+              License 1.1. The complete license is bundled at <code>fonts/OFL.txt</code>.
+              <a href="https://openfontlicense.org" data-external>License details</a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   </body>
 </html>

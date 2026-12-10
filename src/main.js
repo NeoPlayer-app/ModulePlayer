@@ -8,6 +8,19 @@ const appWindow = getCurrentWindow();
 const $ = (e) => document.getElementById(e);
 const $$ = (c) => document.querySelectorAll(`.${c}`);
 
+const setAppVersionLabels = async () => {
+  const version = await window.__TAURI__.app.getVersion();
+  const versionLabel = `v${version}`;
+  $("titlebarVersion").textContent = versionLabel;
+  $("welcomeVersion").textContent = versionLabel;
+  $("aboutVersion").textContent = versionLabel;
+  const title = `NeoPlayer ${versionLabel}`;
+  document.title = title;
+  await appWindow.setTitle(title);
+};
+
+setAppVersionLabels().catch((error) => console.error("Could not load application version", error));
+
 const pad = (t) =>
   t
     .split(":")
@@ -220,6 +233,7 @@ const setPlayButtonState = (playing) => {
   $("pauseIcon").hidden = !playing;
   button.title = playing ? "Pause" : "Play";
   button.setAttribute("aria-label", button.title);
+  button.setAttribute("aria-pressed", String(playing));
 };
 
 const updateSeekProgress = (position) => {
@@ -709,6 +723,7 @@ document.addEventListener("keydown", async (event) => {
   if (event.key === "Escape") {
     $("settingsOverlay").classList.add("hidden");
     $("urlOverlay").classList.add("hidden");
+    closeAboutModal();
   }
   if (event.key === "F11" || event.code === "KeyF") {
     event.preventDefault();
@@ -957,6 +972,34 @@ $("settingsBtn")?.addEventListener("click", () =>
 $("settingsOverlay")?.addEventListener("click", (e) => {
   if (e.target === $("settingsOverlay")) {
     $("settingsOverlay").classList.add("hidden");
+  }
+});
+
+$("aboutBtn").addEventListener("click", () => {
+  $("aboutOverlay").classList.remove("hidden");
+  $("closeAboutBtn").focus();
+});
+
+const closeAboutModal = () => {
+  const wasOpen = !$("aboutOverlay").classList.contains("hidden");
+  $("aboutOverlay").classList.add("hidden");
+  if (wasOpen) $("aboutBtn").focus();
+};
+
+$("closeAboutBtn").addEventListener("click", closeAboutModal);
+
+$("aboutOverlay").addEventListener("click", async (event) => {
+  if (event.target === $("aboutOverlay")) {
+    closeAboutModal();
+    return;
+  }
+  const link = event.target instanceof Element ? event.target.closest("a[data-external]") : null;
+  if (!link) return;
+  event.preventDefault();
+  try {
+    await window.__TAURI__.opener.openUrl(link.href);
+  } catch (error) {
+    console.error("Could not open external link", error);
   }
 });
 

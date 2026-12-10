@@ -34,4 +34,4 @@ Note that Tauri builds will take long for the first time, so please drink a coff
 
 ## License
 
-2025-2026 Lucas Gabriel (lucmsilva). Licensed under [BSD 3-Clause](LICENSE)
+2025-2027 Lucas Gabriel (lucmsilva). Licensed under [BSD 3-Clause](LICENSE)
